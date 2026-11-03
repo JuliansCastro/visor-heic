@@ -1,0 +1,13 @@
+# Compilación (build.ps1 usa %LOCALAPPDATA%\visor-heic-build, pero por si acaso)
+/target/
+# El instalador se publica en GitHub Releases, no en el repositorio
+/dist/
+*.jpg.tmp
+
+# Nunca subir fotos de prueba
+*.heic
+*.HEIC
+*.heif
+*.HEIF
+*.hif
+*.HIF

@@ -1,0 +1,10 @@
+[package]
+name = "winres"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Dibuja el ícono e incrusta ícono, manifiesto y versión en un PE ya compilado (sin rc.exe ni windres)."
+publish = false
+
+[dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_LibraryLoader"] }

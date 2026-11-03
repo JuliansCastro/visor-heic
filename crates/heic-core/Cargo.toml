@@ -1,0 +1,12 @@
+[package]
+name = "heic-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Decodificación HEIC/HEIF en Rust puro, conversión a sRGB y exportación a JPG."
+
+[dependencies]
+heic-rs = "0.1.4"
+heif-oxide = "0.1"
+jpeg-encoder = { version = "0.7", features = ["simd"] }
+rayon = "1.10"
