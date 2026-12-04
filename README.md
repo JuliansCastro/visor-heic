@@ -15,7 +15,9 @@ el códec HEVC de Windows ni necesita conexión a internet.
 **[⬇ Descargar VisorHEIC-Instalador.exe](https://github.com/JuliansCastro/visor-heic/releases/latest/download/VisorHEIC-Instalador.exe)**
 · Windows 10/11 de 64 bits · [Todas las versiones](https://github.com/JuliansCastro/visor-heic/releases)
 
-Cómo se diseñó y construyó: [PRD.md](PRD.md).
+Cómo se diseñó y construyó: [PRD.md](PRD.md) (decisiones y arquitectura),
+[BITACORA.md](BITACORA.md) (paso a paso, con los intentos fallidos) y
+[pruebas/](pruebas/README.md) (scripts de prueba).
 
 ---
 
@@ -173,7 +175,11 @@ está en OneDrive. Para probar el núcleo:
 ```
 cargo test -p heic-core
 cargo run --release -p heic-core --example convert -- foto.heic foto.jpg
+cargo run --release -p heic-core --example comparar_decodificadores -- <carpeta> <salida> 6
 ```
+
+En [`pruebas/`](pruebas/README.md) están los scripts de PowerShell para probar
+la conversión, las miniaturas, el registro y el visor.
 
 | Carpeta | Contenido |
 | --- | --- |
@@ -181,9 +187,11 @@ cargo run --release -p heic-core --example convert -- foto.heic foto.jpg
 | `crates/visor` | Visor Win32, instalador y conversión (`visor-heic.exe`) |
 | `crates/heic-thumb` | Proveedor de miniaturas del Explorador (COM, `heic-thumb.dll`) |
 | `tools/winres` | Dibuja el ícono e incrusta ícono, manifiesto y versión |
+| `pruebas` | Scripts de prueba y diagnóstico |
 
 La arquitectura, las decisiones técnicas y los problemas resueltos se explican
-en [PRD.md](PRD.md).
+en [PRD.md](PRD.md). El paso a paso, con los intentos fallidos, está en
+[BITACORA.md](BITACORA.md).
 
 ## Limitaciones
 

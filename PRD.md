@@ -10,8 +10,13 @@
 
 Este documento describe qué problema resuelve Visor HEIC, qué se le exigió y
 cómo se construyó: decisiones técnicas, arquitectura, problemas encontrados y
-cómo se verificó. La guía de uso para el usuario final está en el
-[README](README.md#cómo-usarlo-en-windows).
+cómo se verificó. Otros documentos relacionados:
+
+- La guía de uso para el usuario final está en el
+  [README](README.md#cómo-usarlo-en-windows).
+- El registro minuto a minuto, con los comandos, los resultados y los intentos
+  que no funcionaron, está en [BITACORA.md](BITACORA.md).
+- Los scripts de prueba están en [pruebas/](pruebas/README.md).
 
 ---
 
@@ -218,14 +223,17 @@ sus fotos reales como datos de prueba. El orden fue este:
    controles comunes v6 y página de códigos UTF-8) e información de versión.
 9. **Script de compilación (`build.ps1`).** Compila todo en orden y deja el
    instalador en `dist\`.
-10. **Pruebas de punta a punta** con las fotos reales (ver §11).
+10. **Pruebas de punta a punta** con las fotos reales (ver §11) y los scripts
+    de [`pruebas/`](pruebas/README.md).
+
+El detalle con horas, comandos y resultados está en [BITACORA.md](BITACORA.md).
 
 ## 10. Problemas encontrados y soluciones
 
 | Problema | Causa | Solución |
 | --- | --- | --- |
 | Las miniaturas fallaban con `0x80040154` (clase no registrada). | El Explorador crea los proveedores de miniaturas en un proceso aislado que no lee las clases COM registradas en `HKCU`. Un `DllSurrogate` en `HKCU` también se ignora. | Se puso `DisableProcessIsolation = 1` en el CLSID, de modo que la DLL corre dentro del Explorador. Para protegerlo, se rechazan archivos de más de 512 MB o de más de 100 MP y todo va dentro de `catch_unwind`. |
-| El programa no puede convertirse solo en la app predeterminada. | Windows 10/11 protege la elección del usuario (`UserChoice`, con *hash*). `SHOpenWithDialog` con `OAIF_FORCE_REGISTRATION` muestra un aviso de «ve a Configuración», y el enlace `ms-settings:` con `registeredAppUser` solo abre la página genérica. | La app se registra como candidata, de modo que aparece en «Abrir con», y le indica al usuario los pasos. La opción del menú «Abrir siempre las fotos HEIC con Visor HEIC…» abre «Abrir con» para la foto actual (`rundll32 shell32.dll,OpenAs_RunDLL`). |
+| El programa no puede convertirse solo en la app predeterminada. | Windows 10/11 protege la elección del usuario (`UserChoice`, y en Windows 11 `UserChoiceLatest`, con *hash*). `SHOpenWithDialog` con `OAIF_FORCE_REGISTRATION` muestra un aviso de «ve a Configuración», y el enlace `ms-settings:` con `registeredAppUser` solo abre la página genérica. | La app se registra como candidata, de modo que aparece en «Abrir con», y le indica al usuario los pasos. La opción del menú «Abrir siempre las fotos HEIC con Visor HEIC…» abre «Abrir con» para la foto actual (`rundll32 shell32.dll,OpenAs_RunDLL`). |
 | Fotos giradas dos veces en otros programas. | El decodificador ya aplica la rotación, pero el EXIF conservaba *Orientation* = 6. | La orientación del EXIF se reescribe a 1 al guardar el JPG. |
 | Colores distintos a los del iPhone. | El iPhone usa el espacio Display P3, y mostrarlo como sRGB altera los tonos. | Conversión con el perfil ICC a sRGB. |
 | No se podían incrustar el ícono ni el manifiesto. | La toolchain GNU no trae `rc.exe`. | Herramienta propia `tools/winres`, basada en `UpdateResourceW`. |
